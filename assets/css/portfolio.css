@@ -1,0 +1,115 @@
+.portfolio {
+  --mn-phoenix-color: #fd4f00;
+  --portfolio-accent: #a63e18;
+  --portfolio-accent-light: #fff1e9;
+  --portfolio-ink: #25232a;
+  --portfolio-copy: #4c4954;
+  --portfolio-line: #ebe8e5;
+  --portfolio-surface: #faf9f8;
+  --bulma-text: var(--portfolio-copy);
+  --bulma-text-strong: var(--portfolio-ink);
+  --bulma-link-text: var(--portfolio-accent);
+  max-inline-size: 39rem;
+  margin-inline: auto;
+  padding-block-start: clamp(2rem, 6vw, 4.5rem);
+}
+
+.portfolio a:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 3px;
+}
+
+.portfolio__heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.portfolio__name {
+  color: var(--portfolio-ink);
+  font-size: 1.3rem;
+}
+
+.portfolio__japanese-name {
+  color: var(--portfolio-copy);
+  font-weight: 600;
+}
+
+.tag.portfolio__tag {
+  background: var(--portfolio-accent-light);
+  color: var(--portfolio-accent);
+  font-weight: 600;
+}
+
+a.tag.portfolio__tag:hover {
+  color: var(--portfolio-accent);
+  text-decoration: underline;
+}
+
+.portfolio__copy {
+  line-height: 1.7;
+}
+
+.portfolio__copy a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.portfolio__footer {
+  border-block-start: 1px solid var(--portfolio-line);
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+}
+
+.portfolio__action,
+.project {
+  background: var(--portfolio-surface);
+  border: 1px solid var(--portfolio-line);
+  border-radius: 0.75rem;
+  box-shadow: none;
+  color: var(--portfolio-ink);
+}
+
+.portfolio__action {
+  min-block-size: 3.25rem;
+  font-weight: 600;
+}
+
+.portfolio__action:hover,
+.project:hover {
+  background: var(--portfolio-accent-light);
+  border-color: var(--portfolio-accent);
+  box-shadow: none;
+  color: var(--portfolio-accent);
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-inline-start: -0.75rem;
+  list-style: none;
+}
+
+.profile-links__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 3rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--portfolio-copy);
+}
+
+.profile-links__link:hover {
+  background: var(--portfolio-surface);
+  color: var(--portfolio-accent);
+}
+
+.profile-links__link img {
+  display: block;
+  inline-size: 3rem;
+  block-size: 3rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+}

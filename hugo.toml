@@ -1,0 +1,8 @@
+baseURL = "https://mnishiguchi.github.io/mnishiguchi-2027/"
+locale = "en"
+title = "Masatoshi Nishiguchi"
+timeZone = "Asia/Tokyo"
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ["html"]

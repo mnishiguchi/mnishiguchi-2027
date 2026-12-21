@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site.Title }}</title>
+    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="icon" type="image/jpeg" href="{{ "images/mnishiguchi-bridge.jpg" | relURL }}">
+    {{ with resources.Get "css/vendor/bulma.min.css" | fingerprint -}}
+      <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{ end -}}
+    {{ with resources.Get "css/portfolio.css" | minify | fingerprint -}}
+      <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{ end }}
+    {{ with resources.Get "css/line-drawing.css" | minify | fingerprint -}}
+      <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{ end }}
+    <script type="module" src="{{ "js/svg_drawing_entrypoint.js" | relURL }}"></script>
+  </head>
+  <body>
+    <main class="section portfolio">
+      <header>
+        <figure class="mn-svg-line-drawing mb-5">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="mn-svg-line-drawing__svg"
+            aria-hidden="false"
+            width="300"
+            height="300"
+            fill="currentColor"
+            viewBox="0 0 200 200"
+          >
+            <path d="M 0 147 L 12 135 L 13 135 L 22 127 L 22 124 L 20 120 L 20 117 L 19 116 L 19 108 L 20 107 L 21 103 L 25 99 L 25 96 L 24 95 L 24 89 L 26 88 L 26 81 L 27 80 L 27 75 L 28 74 L 28 72 L 31 66 L 35 63 L 41 62 L 42 61 L 50 61 L 51 62 L 54 62 L 55 63 L 59 64 L 63 68 L 64 72 L 66 75 L 66 77 L 67 78 L 67 81 L 68 82 L 68 87 L 69 88 L 69 93 L 68 94 L 68 97 L 66 101 L 72 106 L 73 106 L 78 111 L 89 133 L 98 144 L 98 146 L 96 150 L 88 153 L 83 158 L 81 159 L 82 165 L 83 166 L 83 169 L 85 173 L 85 176 L 88 182 L 88 184 L 93 194 L 95 196 L 96 199 L 0 199 Z" />
+          </svg>
+          <img
+            class="mn-svg-line-drawing__img"
+            aria-hidden="true"
+            width="300"
+            height="300"
+            src="{{ "images/mnishiguchi-bridge.jpg" | relURL }}"
+            alt="Masatoshi Nishiguchi"
+          >
+        </figure>
+        <h1 class="title portfolio__heading mt-6 mb-2">
+          <span class="portfolio__name">{{ site.Title }}</span>
+          <a class="tag is-medium is-rounded portfolio__tag" href="https://github.com/mnishiguchi"><strong>Software Engineer</strong></a>
+          <a class="tag is-medium is-rounded portfolio__tag" href="https://github.com/nerves-project"><strong>Nerves</strong></a>
+          <a class="tag is-medium is-rounded portfolio__tag" href="https://autoracex.connpass.com" lang="ja"><strong>闘魂</strong></a>
+        </h1>
+        <p class="title is-3 portfolio__japanese-name mt-4 mb-4" lang="ja">{{ .Params.japaneseName }}</p>
+        <div class="content portfolio__copy">
+          <p>I enjoy software engineering, particularly coding with <a href="https://www.ruby-lang.org/ja">Ruby</a>, <a href="https://elixir-lang.org/">Elixir</a> and <a href="https://nerves-project.org/">Nerves</a>. I thank the maintainers and contributors of <a href="https://en.wikipedia.org/wiki/Free_and_open-source_software">free and open-source software</a>. Much of their work helped increase my skills and knowledge.</p>
+          <p class="mt-4" lang="ja"><strong>心より感謝申し上げます。</strong></p>
+        </div>
+      </header>
+
+      <nav class="mt-5" aria-label="Portfolio links">
+        <div class="columns is-variable is-2 mb-4">
+          <div class="column">
+            <a class="button is-fullwidth portfolio__action" href="https://github.com/mnishiguchi">
+              <span class="icon"><img src="{{ "images/github.svg" | relURL }}" width="20" height="20" alt=""></span>
+              <span>Code</span>
+            </a>
+          </div>
+          <div class="column">
+            <a class="button is-fullwidth portfolio__action" href="https://www.linkedin.com/in/mnishiguchi">
+              <span class="icon"><img src="{{ "images/linkedin.svg" | relURL }}" width="20" height="20" alt=""></span>
+              <span>Resume</span>
+            </a>
+          </div>
+        </div>
+        <ul class="profile-links mt-5">
+          {{ range .Params.profiles }}
+            <li>
+              <a class="profile-links__link" href="{{ .url }}">
+                <img src="{{ printf "images/%s" .image | relURL }}" width="48" height="48" alt="{{ .name }}">
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+      </nav>
+
+      <footer class="portfolio__footer mt-5">
+        <small>© {{ now.Year }} {{ site.Title }}</small>
+      </footer>
+    </main>
+  </body>
+</html>

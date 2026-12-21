@@ -1,0 +1,31 @@
+/*** SVG line drawing ***/
+
+.mn-svg-line-drawing {
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+.mn-svg-line-drawing img {
+  transition: opacity 0.5s !important;
+}
+.mn-svg-line-drawing svg {
+  pointer-events: none;
+  position: absolute;
+  max-width: 100%;
+  z-index: 10;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: opacity 0.5s;
+}
+.mn-svg-line-drawing svg path {
+  fill: none;
+  stroke-width: 1;
+  stroke: var(--mn-phoenix-color, black);
+}
+.mn-svg-line-drawing {
+  opacity: 1;
+}
+.mn-svg-line-drawing [aria-hidden='true'] {
+  opacity: 0;
+}
