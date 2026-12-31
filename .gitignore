@@ -1,0 +1,10 @@
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/docs/*
+!/docs/dns.md
+!/docs/adr/
+!/docs/worklog/
+/node_modules/
+/playwright-report/
+/test-results/
