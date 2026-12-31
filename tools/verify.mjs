@@ -3,10 +3,6 @@ import { readFile } from "node:fs/promises";
 
 const live = process.argv.includes("--live");
 const site = "https://www.mnishiguchi.com";
-const demos = [
-  "", "/light", "/sandbox", "/sales", "/flights", "/boats",
-  "/servers", "/donations", "/volunteers", "/bookings",
-];
 
 async function get(path) {
   if (!live) {
@@ -34,9 +30,4 @@ for (const [, path] of styles) {
   assert.match(await get(path), /\{/, path);
 }
 
-for (const demo of demos) {
-  const path = "/examples" + demo;
-  const html = await get(path + "/");
-  assert.ok(html.includes('content="0;url=https://phx.mnishiguchi.com' + path + '"'), path);
-}
-console.log(live ? "Live site" : "Production build", "OK — homepage, CSS and 10 redirect pages");
+console.log(live ? "Live site" : "Production build", "OK — homepage and CSS");

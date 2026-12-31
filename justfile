@@ -20,12 +20,12 @@ build:
 test:
     mise exec -- npm run test:e2e
 
-# Build, check production redirects and run the browser test
+# Build, check the homepage and CSS and run the browser test
 check: build
     mise exec -- node tools/verify.mjs
     just test
 
-# Check the live portfolio and its links to Phoenix
+# Check the live portfolio and the bare domain redirect
 verify:
     mise exec -- node tools/verify.mjs --live
 

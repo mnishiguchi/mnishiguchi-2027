@@ -1,6 +1,0 @@
-{{ if eq (urls.Parse site.BaseURL).Host "www.mnishiguchi.com" }}
-  {{ range slice "" "light" "sandbox" "sales" "flights" "boats" "servers" "donations" "volunteers" "bookings" }}
-    {{ $path := path.Join "examples" . }}
-    {{ $.AddPage (dict "path" $path "kind" "page" "layout" "example" "params" (dict "target" (printf "https://phx.mnishiguchi.com/%s" $path))) }}
-  {{ end }}
-{{ end }}

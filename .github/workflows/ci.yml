@@ -32,7 +32,7 @@ jobs:
         run: npm ci
       - name: Build site
         run: hugo --panicOnWarning --minify --baseURL https://www.mnishiguchi.com/
-      - name: Check production pages
+      - name: Check homepage and CSS
         run: node tools/verify.mjs
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
